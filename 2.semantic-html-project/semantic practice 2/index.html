@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description" content="this is 2nd practice set for semantic HTML">
+        <title>My Blog</title>
+    </head>
+    <body>
+        <!--inside header we have h1, some p , nav with unorder link navigation list-->
+        <header>
+            <h1>Web Development Knowledge Hub</h1>
+            <p>this is a page to guide you with web Development let us see what we have here</p>
+            <nav>
+                <ul>
+                    <li><a href="#intro">Introduction</a></li>
+                    <li><a href="#glossary">Glossary</a></li>
+                    <li><a href="#quotes">Quotes</a></li>
+                    <li><a href="#code-examples">Code Examples</a></li>
+                    <li><a href="#science">Science</a></li>
+                    <li><a href="#updates">Updates</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </header>
+        <main>
+            <section id="intro">
+                <h2>Introduction to Web Development</h2>
+                <!--em and strong tag-->
+                <p>Web development is an <em>exciting</em> field that requires <strong>strong</strong> technical skills.</p>
+                <!--i tag with lang atrribute -->
+                <p>Terms like <i lang="fr">avant-garde</i> design or<i> deprecated</i>  features need context</p>
+                <!--b tag-->
+                <p>We tested <b>Visual Studio Code</b>, <b>Sublime Text</b>, and <b>Atom</b>. 
+                    The first two were excellent, but <b>Atom</b> was slower.</p>
+                <figure>
+                    <img src="https://wpminds.com/wp-content/uploads/2022/02/Website-development-process-flowchart.png" alt="Web development workflow diagram" width="600">
+                    <figcaption>
+                        Figure 1: Modern web development workflow
+                    </figcaption>
+                </figure>    
+            </section>
+            <section id="glossary">
+                <h2>Web Development Glossary</h2>
+                <dl>
+                    <dt><abbr title="HyperText Markup Language">HTML - </abbr></dt>
+                    <dd>The standard markup language for creating web pages</dd>
+                    <dt><abbr title="Cascading Style Sheets">CSS - </abbr></dt>
+                    <dd>A style sheet language used for describing presentation</dd>
+                    <dt><abbr title="JavaScript">JS - </abbr></dt>
+                    <dd>A programming language that enables interactive web pages</dd>
+                    <dt><abbr title="Application Programming Interface">API - </abbr></dt>
+                    <dd>A set of protocols for building software applications</dd>
+                    <dt>Semantic HTML</dt>
+                    <dd>HTML that introduces meaning to content rather than just presentation</dd>
+                </dl>
+            </section>
+            <section id="quotes">
+                <h2>Expert Opinions</h2>
+                <blockquote cite="https://www.w3.org/standards/webdesign/htmlcss">
+                    HTML and CSS are the foundation of the web. 
+                    Understanding them deeply is crucial for any web developer.
+                </blockquote>
+                <p>-<cite>W3C Web Design Standards</cite></p>
+                <!--now we use inline quote (q tag)-->
+                <p>As Tim Berners-Lee said, <q cite="www.w3.org/standards/webdesign/htmlcss">The Web connects people.</q></p>
+            </section>
+            <section id="code-examples">
+                <h2>Code Examples</h2>
+                <p>To create navigation, use the<code> &lt;nav&gt; </code>element and wrap code in <code>&lt;code&gt;</code>  tags</p>
+                <h3>HTML Structure Example</h3>
+                <pre>
+                    <code>
+                        &lt;header&gt;
+                        &lt;h1&gt;Page Title&lt;/h1&gt;
+                        &lt;nav&gt;
+                          &lt;ul&gt;
+                            &lt;li&gt;&lt;a href="#"&gt;Home&lt;/a&gt;&lt;/li&gt;
+                          &lt;/ul&gt;
+                        &lt;/nav&gt;
+                      &lt;/header&gt;
+                    </code>
+                </pre>
+                <h3>CSS Styling Example</h3>
+                <pre>
+                    <code>
+                        body {
+                            font-family: Arial, sans-serif;
+                            line-height: 1.6;
+                            color: #333;
+                          }
+                    </code>
+                </pre>
+            </section>
+            <section id="science">
+                <h2>Science & Mathematics</h2>
+                <h3>Mathematical Formulas</h3>
+                <p>The area of a circle is A = πr<sup>2</sup></p>
+                <p>Einstein's equation: E = mc<sup>2</sup></p>
+                <p>Load time should be less than 3<sup>optimal</sup>seconds</p>
+                <h3>Chemical Formulas</h3>
+                <p>Water is H<sub>2</sub>O</p>
+                <p>Carbon dioxide is CO<sub>2</sub></p>
+                <p>Glucose is C<sub>6</sub>H<sub>12</sub>O<sub>6</sub></p>
+            </section>
+            <section id="updates">
+                <h2>Recent Updates</h2>
+                <p><s>This guide was last updated in December 2025.</s></p>
+                <!--correction paragraph-->
+                <p>This guide has been updated for January 2026.</p>
+                <p>Please review for <u>erors</u> and <u>typoss</u> before publishing.</p>
+                <p>Original publication:<time datetime="2025-12-15">December 15, 2025</time> </p>
+                <p>Major update: <time datetime="2026-01-15T14:30">January 15, 2026 at 2:30 PM</time></p>
+                <p>Next review: <time datetime="2026-03-01">March 1, 2026</time></p>
+            </section>
+        </main>
+        <footer id="contact">
+            <h2>Contact Information</h2>
+            <address>
+                <p><strong>Larsen & Tubro</strong></p>
+                <p>house no 12, Park Avenue<br>Mumbai, Maharastra 12321<br>India</p>
+                <p>Email link:<a href="mailto:info@webdevhub.com">info@webdevhub.com</a></p>
+                <p>Phone link:<a href="tel:3453232432">3453232432</a></p>
+            </address>
+            <p>Office hours: Monday to Friday,<time datetime="09:00">9:00 AM</time>to<time datetime="17:00">5:00 PM</time><abbr title="Eastern Standard Time">EST</abbr></p>
+            <p>&copy;2026 Web Development Knowledge Hub. All rights reserved.</p>
+        </footer>
+    </body>
+</html>

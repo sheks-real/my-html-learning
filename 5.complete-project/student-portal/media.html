@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media - VIT Student Portal</title>
+</head>
+<body>
+    <header>
+        <h1>Media Gallery</h1>
+        <nav aria-label="Main navigation">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="courses.html">Courses</a></li>
+                <li><a href="admission.html">Admission</a></li>
+                <li><a href="accessibility.html">Accessibility</a></li>
+                <li><a href="media.html">Media</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Images with alt text -->
+        <section>
+            <h2>Campus Photos</h2>
+            
+            <img src="https://picsum.photos/600/400?random=1" 
+                 alt="VIT University main building with students walking on campus" 
+                 width="600" 
+                 height="400">
+            
+            <figure>
+                <img src="https://picsum.photos/600/400?random=2" 
+                     alt="Students studying in the library" 
+                     width="600" 
+                     height="400">
+                <figcaption>Students studying in VIT Central Library</figcaption>
+            </figure>
+        </section>
+
+        <!-- Audio -->
+        <section>
+            <h2>Campus Audio</h2>
+            
+            <figure>
+                <audio controls>
+                    <source src="audio.mp3" type="audio/mpeg">
+                    Your browser does not support the audio element.
+                </audio>
+                <figcaption>Welcome message from Principal</figcaption>
+            </figure>
+        </section>
+
+        <!-- Video with captions -->
+        <section>
+            <h2>Campus Videos</h2>
+            
+            <figure>
+                <video controls width="600">
+                    <source src="campus-tour.mp4" type="video/mp4">
+                    <track kind="captions" src="captions.vtt" srclang="en" label="English">
+                    Your browser does not support the video element.
+                </video>
+                <figcaption>Virtual Campus Tour 2026</figcaption>
+            </figure>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 VIT University</p>
+    </footer>
+</body>
+</html>

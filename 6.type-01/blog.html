@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Blog articles by Abhishek Kumar about accessibility, semantic HTML, and frontend learning.">
+    <title>Blog | Abhishek Kumar</title>
+</head>
+<body>
+    
+
+    <a href="#main-content">Skip to main content</a>
+
+    <header>
+        <h1>Blog</h1>
+
+        <nav aria-label="primary-navigation">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="blog.html" aria-current="page">Blog</a></li>
+                <li><a href="project.html">Projects</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="accessibility.html">Accessibility Statement</a></li>
+              </ul>
+        </nav>
+    </header>
+
+    <main id="main-content">
+
+        <section aria-labelledby="blog-intro-title">
+            <h2 id="blog-intro-title">Articles on Building an Accessible Web</h2>
+            <p> I write about semantic HTML, accessibility best practices,
+                and lessons learned while building real projects.</p>
+        </section>
+
+        <!-- Blog post 1 -->
+         <article aria-labelledby="post-1-title">
+            <header>
+                <h3 id="post-1-title">Why Semantic HTML Matters</h3>
+
+                <!-- time element gives machines + screen readers real meaning -->
+                 <p><time datetime="2026-01-24T17:00">January 24, 2026</time></p>
+            </header>
+
+            <figure>
+                <img 
+                src="images/semantic-html.png"
+                alt="Diagram showing semantic HTML elements like header, main, article, and footer"
+                width="500"
+                >
+                <figcaption>
+                    Semantic HTML provides meaning, not just layout.
+                </figcaption>
+            </figure>
+
+            <p>Semantic HTML uses meaningful elements such as 
+                <code>&lt;article&gt;</code>, <code>&lt;section&gt;</code>,
+            <code>&lt;nav&gt;</code> and more <mark>(see Diagram)</mark> to describe content structure.</p>
+
+            <p>
+                This improves accessibility, SEO, and long-term maintainability.
+              </p>
+
+              <a href="#">Read full article</a>
+         </article>
+
+        <!-- Blog post 2 -->
+         
+        <article aria-labelledby="post-2-title">
+            <header>
+                <h3 id="post-2-title">Accessibility Is Not Optional</h3>
+                    <p>
+                        <time datetime="2026-01-26T17:30">January 26, 2026</time>
+                    </p>
+            </header>
+
+            <p>
+                Accessibility ensures that people using screen readers,
+                keyboards, or other assistive technologies can use your website.
+            </p>
+
+            <p>
+                Simple practices like proper labels, headings,
+                and keyboard navigation make a huge difference.
+            </p>
+
+            <a href="#">Read full article</a>
+        </article>
+
+        <!-- Aside: related but not part of main flow -->
+         <aside aria-labelledby="author-title">
+            <h2 id="author-title">About the Author</h2>
+
+            <p>
+                Abhishek Kumar is a frontend developer focused on accessibility,
+                semantic HTML, and inclusive design.
+            </p>
+         </aside>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Abhishek Kumar</p>
+    </footer>
+</body>
+</html>

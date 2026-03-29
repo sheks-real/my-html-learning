@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- Responsive viewport: REQUIRED for zoom & mobile users -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <!-- Describes page purpose for search engines & assistive tech -->
+    <meta name="description" content="Accessible portfolio of Abhishek Kumar showcasing projects,blogs, and skills">
+    <title>Abhishek Kumar | Accessible Portfolio</title>
+
+     <!-- Open Graph -->
+      <meta property="og:title" content="Abhishek Kumar | Accessible Portfolio">
+      <meta property="og:description" content="Frontend developer portfolio.">
+      <meta property="og:image" content="https://picsum.photos/1200/630
+      ">
+      <meta property="og:type" content="website">
+
+    <!--
+    Canonical URL:
+    Tells search engines which URL is the "official" version of this page.
+    This avoids confusion when the same page can be accessed via multiple URLs
+    (with/without www, trailing slash, tracking links, etc.).
+    It does NOT redirect users — it is only a hint for search engines.
+    -->
+        <link rel="canonical" href="https://abhishekKbolt.dev/">
+  
+       
+</head>
+<body>
+    <!-- 
+    Skip link:
+    Allows keyboard users to bypass repeated navigation.
+    WCAG 2.4.1 requirement.
+  -->
+    <a href="#main-content">Skip to main content</a>
+
+    <header>
+    <h1>Abhishek Kumar</h1>
+    <p>Frontend Developer · Accessibility-Focused</p>
+
+    <!-- 
+      Primary navigation:-->
+      <nav aria-label="Primary navigation">
+        <ul>
+            <li><a href="index.html" aria-current="page">Home</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="project.html">Projects</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="accessibility.html">Accessibility Statement</a></li>
+        </ul>
+    </nav>
+    </header>
+
+    <main id="main-content">
+
+        <section aria-labelledby="about-title">
+            <h2 id="about-title">About Me</h2>
+            <p>I am a web designer with a strong focus on accessibility,
+                semantic HTML, and inclusive design.
+                My goal is to ensure that <mark>work for all users</mark> ,
+                including those using <mark>assistive technologies</mark>.</p>
+        </section>
+
+        <section aria-labelledby="skill-title">
+            <h2 id="skill-title">Core Skills</h2>
+
+            <ul>
+                <li>Semantic HTML5</li>
+                <li>Web Accessibility (WCAG 2.1 AA)</li>
+                <li>Forms & Data Tables</li>
+                <li>Responsive Design</li>
+                <li>Grid</li>
+            </ul>
+        </section>
+
+        <section aria-labelledby="feature-title">
+            <h2 id="feature-title">Explore My Work</h2>
+
+            <article>
+                <h3>Blog</h3>
+                <p>Articles on accessibility, HTML best practices, and frontend learning.</p>
+                <a href="blog.html">Read the blog</a>
+            </article>
+
+            <article>
+                <h3>Projects</h3>
+                <p>Real-world projects demonstrating clean structure and accessibility.</p>
+                <a href="project.html">View projects</a>
+            </article>
+        </section>
+    </main>
+     <!-- 
+    Footer landmark:
+    Secondary information + contact.
+  -->
+    <footer>
+        <address>
+            <p>Email: <a href="mailto:abhishektbolt95@gmail.com">abhishektbolt95@gmail.com</a></p>
+            <p>Phone: <a href="tel:+919148505368">+91-9148505368</a></p>
+        </address>
+
+        <p>&copy; 2026 Abhishek Kumar</p>
+
+        <!-- Accessibility commitment -->
+
+        <p>
+            <small>This website is built following WCAG 2.1 accessibility guidelines.</small>
+        </p>
+    </footer>
+</body>
+</html>

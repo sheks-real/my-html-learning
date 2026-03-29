@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description" content="accessibilty page for demostration">
+        <title>Accessible Web Application Demo</title>
+    </head>
+    <body>
+        
+        <!--skip link for keyboard users -->
+        <a href="#main-content">Skip to Main Content</a>
+
+        <!--page header-->
+        <header>
+           <h1>Accessible Web Application</h1>
+           <p>A demonstration of HTML accessibility best practices</p>
+        </header>
+
+        <!--Main Navigation-->
+        <!-- aria - label Clarifies purpose when multiple navs exist-->
+        <nav aria-label="Primary Navigation">
+            <ul>
+                <li><a href="#about">About</a></li>
+                <li><a href="#imag">image</a></li>
+                <li><a href="#table">Table</a></li>
+                 <li><a href="#form">Form</a></li>
+                <li><a href="#access-link">Access link</a></li>
+                <li><a href="#media">Media</a></li>
+                <li><a href="#tab-index">Tab-Index</a></li>
+            </ul>
+        </nav>
+
+        <!--main content goes here-->
+        <main id="main-content">
+             <!--about section-->
+             <section id="about">
+                <h2>About this Project</h2>
+                <p> This project demonstrates how to build a fully accessible web application
+                    using only HTML and accessibility best practices.</p>
+                
+                <p>
+                    Learn more about accessibility standards by reading the <a href="https://www.w3.org/WAI/standards-guidelines/wcag/">
+                        Web Content Accessibility Guidelines (WCAG) 
+                     </a>  and build a great knowledge to build an excellent website for all users.
+                </p>        
+             </section>
+             <!--resource section-->
+             <section>
+                <h2>Helpful Accessibility Resources</h2>
+
+                <ul>
+                    <li><a href="/docs/semantic-html">Semantic HTML Guide</a></li>
+                    <li><a href="/docs/aria-introduction">Introduction to ARIA</a></li>
+                    <li><a href="/docs/keyboard-accessibility"> Keyboard Accessibility Best Practices</a></li>
+                </ul>
+             </section>
+             <!--ACCESSIBLE IMAGES (MEANINGFUL vs DECORATIVE)-->
+            
+             <section id="imag">
+                <h2>Accessible Images Examples</h2>
+
+                <!--meaning ful images-->
+                <figure>
+                    <img src="https://static.vecteezy.com/system/resources/thumbnails/071/519/480/small/focused-young-man-diligently-studying-and-taking-notes-in-a-quiet-library-surrounded-by-bookshelves-working-on-a-laptop-and-notebook-concept-of-education-research-and-learning-photo.jpg" alt="A student studying on a laptop with accessibility notes open on the screen">
+                    <figcaption>
+                        Studying accessibility concepts using semantic HTML.
+                    </figcaption>
+                </figure>
+
+                <!--decorative image-->
+                <img src="https://static.vecteezy.com/system/resources/thumbnails/034/487/737/small/gold-frame-page-divider-free-png.png"
+                alt="" role="presentation" width="100%">
+
+                <!--image used as links -->
+                <p>click the image below to follow and read more accessibilty on MDN offical docs.</p>
+                <a href="https://developer.mozilla.org/en-US/"><img src="https://assets.streamlinehq.com/image/private/w_300,h_300,ar_1/f_auto/v1/icons/4/mdn-6p55qy7k8s7x5nal8u9jr9.png/mdn-ijdmzdi6u205urn1l4p71s.png?_a=DATAg1AAZAA0"
+                    alt="go to offical MDN page"></a>
+             </section> 
+
+            <!--html table with scope -->
+            <section id="table">
+                <h2>Student course results</h2>
+
+                <table>
+                    <caption>students score on web accessibility</caption>
+                    
+                    <thead>
+                        <tr>
+                            <th scope="col">Student Name</th>
+                            <th scope="col">HTML</th>
+                            <th scope="col">Aria</th>
+                            <th scope="col">Accessibility</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row">Abhishek Kumar</th>
+                            <td>45</td>
+                            <td>43</td>
+                            <td>65</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Joh Smith</th>
+                            <td>54</td>
+                            <td>45</td>
+                            <td>32</td>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td colspan="4">On average the student score is: 48.55 %</td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </section> 
+            <!--ACCESSIBLE FORMS-->
+
+            <section id="form" >
+                <h2>Student FeedBack Form</h2>
+
+                <form action="#" method="post">
+                    <fieldset>
+                        <legend>Personal Information</legend>
+                        <!--<p>     is used to group label + input
+
+                                    It improves readability & structure
+
+                                    It is semantic, unlike <div>
+
+                                    It does not harm accessibility
+
+                                    It prepares the form for future help/error text-->
+                        <p>
+                            <label for="user-name">Enter your Name:</label><br> 
+                            <input type="text" id="user-name" name="user-name" required>
+                        </p>
+                        
+                        <p>
+                            <label for="email">Email Address:</label><br>
+                            <input type="email" id="email" name="email" required aria-describedby="input-help">
+                            
+                            
+                        </p>
+                        <!---You can add aria-describedby for inputs to describe expected input or errors. Example:
+                            -->
+                        <p id="input-help">Enter your email in format: example@domain.com</p>
+                    </fieldset>
+
+                    <fieldset>
+                        <legend>Course Feedback</legend>
+                  
+                        <p>
+                          <label for="rating">Course Rating:</label><br>
+                          <select id="rating" name="rating">
+                            <option value="">Select a rating</option>
+                            <option value="5">Excellent</option>
+                            <option value="4">Good</option>
+                            <option value="3">Average</option>
+                            <option value="2">Poor</option>
+                          </select>
+                        </p>
+                  
+                        <p>
+                          <label for="comments">Your Comments:</label><br>
+                          <textarea id="comments" name="comments" rows="4" cols="40"></textarea>
+                        </p>
+                      </fieldset>
+                  
+                      <button type="submit">Submit Feedback</button>
+                    
+                </form>
+
+
+            </section>
+            <!--Accessible Links-->
+            <!--good link in paragraph-->
+            <section aria-labelledby="links-title" id="access-link">
+                <h2 id="links-title">Helpful resources</h2>
+                <p>learn how to build web friendly websites from our<a href="/guides/web-accessibility.html">
+
+               web accessibility guide.</a></p>
+               
+               <!--Blog Article Link-->
+               <article>
+                    <h3>Improving keyboard navigaton</h3>
+
+                    <p>Keyboard accessibility helps users navigate without a mouse.</p>
+                    <a href="/blog/keyboard-accessibility.html">
+                        Read keyboard accessibility best practices
+                      </a>
+               </article>
+
+               <!--File Download Link-->
+
+               <p>
+                <a href="/downloads/accessibility-checklist.pdf">
+                    Download our top selling accessibility book(PDF)
+                </a>
+               </p>
+            </section>
+            <!--Accessible Audio & Video-->
+            <section id="media">
+                <h2>Accessible Audio & Video</h2>
+                <!--Video with captions-->
+                <video controls width="400">
+                    <source src="video.mp4" type="video/mp4">
+                    <!--Fallback can be added but i have not but u must do-->
+                    <track kind="captions" src="captions.vtt" srclang="en-US" label="English - CC">
+                </video>
+
+                <!--audio with captions-->
+                <audio controls>
+                    <source src="audio.mp3" type="audio/mpeg">
+                      <!--Fallback can be added but i have not but u must do-->
+                    <track kind="captions" src="captions.vtt" srclang="en" label="English - CC" >
+                </audio>
+
+                <!--Transcript for audio/video-->
+                <h3>Transcript</h3>
+                    <p>[Speaker 1]: Welcome to our tutorial.</p>
+                    <p>[Speaker 2]: Today we will cover accessibility topics.</p>
+
+
+            </section>
+            <!--accesskey and tabindex-->
+            <section id="tab-index">
+                <!--focus on image by default image is not foucus but we will do it via tabindex=0
+                -->
+                <img tabindex="0" src="https://flatcoding.com/wp-content/uploads/2025/07/html-tabindex-attribute.jpg"
+                alt="this images shows the tabindex in html" width="200">
+
+                <!--with accesskey we provide a shortcut key for an html element
+                let us make a navigation link to access next page as n and previous page p by using alt -->
+                <ul>
+                    <!--Consider adding aria-label to links/buttons with accesskey for clarity:-->
+                    <li><a href="next.html" accesskey="1" aria-label="next-page (Accesskey 1)">Next page</a></li>
+                    <li><a href="previous.html" accesskey="2" aria-label="previous-page (Accesskey 2)">Previous page</a></li>
+                </ul>
+                
+            </section>
+        </main>
+        <footer>
+            &copy;2026 all right reserved.
+        </footer>
+    </body>
+</html>

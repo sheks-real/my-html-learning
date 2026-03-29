@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Projects and dashboard overview by Abhishek Kumar, showcasing accessible and semantic HTML work.">
+    <title>Projects | Abhishek Kumar</title>
+</head>
+<body>
+    
+    <a href="#main-content">Skip to main content</a>
+
+    <header>
+
+        <h1>Projects & Dashboard</h1>
+        
+        <nav aria-label="primary-navigation">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="project.html" aria-current="page">Projects</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="accessibility.html">Accessibility Statement</a></li>
+              </ul>
+        </nav>
+    </header>
+
+    <main id="main-content">
+        
+        <section aria-labelledby="project-intro-title">
+            <h2 id="project-intro-title">Selected Projects</h2>
+
+            <p>
+                These projects demonstrate clean structure, accessibility,
+                and real-world HTML usage.
+              </p>
+        </section>
+
+        <!--project list-->
+        <section aria-labelledby="projects-title">
+            <h2>Project Portfolio</h2>
+
+             <!-- Project 1 -->
+              <article aria-labelledby="project-1-title">
+                <h3 id="project-1-title">Accessible University Portal</h3>
+
+                <figure>
+                    <img
+                    src="images/university-portal.png"
+                    alt="an accessible university portal with clear navigation and forms"
+                    width="500"
+                    >
+                    <figcaption>
+                        An accessibility-first portal following WCAG 2.1 guidelines.
+                    </figcaption>
+                </figure>
+
+                <p>
+                    This project focuses on keyboard navigation,
+                    screen reader support, accessible forms,
+                    and semantic HTML landmarks.
+                </p>
+          
+                <ul>
+                    <li>Semantic HTML5</li>
+                    <li>ARIA (used only when necessary)</li>
+                    <li>Keyboard-friendly navigation</li>
+                </ul>
+          
+                <a href="#">View project details</a>
+              </article>
+
+              <!--project 2-->
+
+              <article aria-labelledby="project-2-title">
+                <h3 id="project-2-title">Hotel Feedback Dashboard</h3>
+
+                <figure>
+                    <img
+                    src="images/hotel-dashboard.jpg"
+                    alt=" hotel feedback data in accessible tables"
+                    width="500"
+                    >
+                    <figcaption>
+                        Feedback forms and data tables designed for clarity and accessibility.
+                    </figcaption>
+                </figure>
+
+                <p>
+                    A form-driven dashboard that collects user feedback
+                    and displays results using accessible tables.
+                </p>
+          
+                <ul>
+                    <li>Accessible forms</li>
+                    <li>Data tables with headers and captions</li>
+                    <li>Clear content grouping</li>
+                </ul>
+          
+                <a href="#">View project details</a>
+              </article>
+        </section>
+
+         <!-- Dashboard summary -->
+          <section aria-labelledby="dashboard-title">
+            <h2 id="dashboard-title">Project Dashboard Summary</h2>
+
+            <!-- Accessible table -->
+             <table border="1">
+                <caption>Project Status Overview</caption>
+
+                <thead>
+                    <tr>
+                        <th scope="col">Project</th>
+                        <th scope="col">Type</th>
+                        <th scope="col">Accessibility Level</th>
+                        <th scope="col">Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <th scope="row">University Portal</th>
+                        <td>Web Application</td>
+                        <td>WCAG 2.1 AA</td>
+                        <td>Completed</td>
+                    </tr>
+
+                    <tr>
+                        <th scope="row">Hotel Dashboard</th>
+                        <td>Form & Data System</td>
+                        <td>WCAG 2.1 AA</td>
+                        <td>Completed</td>
+                        
+                    </tr>
+                </tbody>
+
+                <tfoot>
+                    <tr>
+                        <td colspan="4">
+                            All listed projects follow semantic HTML and accessibility best practices.
+                        </td>
+                    </tr>
+                </tfoot>
+             </table>
+          </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Abhishek Kumar</p>
+    </footer>
+</body>
+</html>

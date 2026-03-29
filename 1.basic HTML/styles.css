@@ -1,0 +1,23 @@
+body{
+    background-color:khaki;
+}
+
+header{
+    background-color: chartreuse;
+}
+
+#hero{
+    background-color:#cbcc9e;
+}
+
+.content{
+    background-color:aquamarine;
+}
+
+footer{
+    background-color:gainsboro;
+}
+
+figure{
+    background-color: whitesmoke;
+}

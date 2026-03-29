@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Comprehensive accessibility and semantic HTML demonstration for VIT University Student Portal">
+    <title>Web Accessibility Guide - VIT Student Portal</title>
+
+    
+</head>
+<body>
+    
+    <!-- Skip to main content link for accessibility -->
+    <a href="#main">Skip to main content</a>
+
+    <header>
+        <h1>Web Accessibility & Semantic HTML Guide</h1>
+        <p>Understanding how to build inclusive web experiences for all users</p>
+
+        <!-- Primary navigation -->
+        <nav aria-label="Main navigation">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="courses.html">Courses</a></li>
+                <li><a href="admission.html">Admission</a></li>
+                <li><a href="accessibility.html" aria-current="page">Accessibility</a></li>
+                <li><a href="media.html">Media</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="main">
+        
+        <!-- Section A: Keyboard Navigation -->
+        <section aria-labelledby="keyboard-heading">
+            <h2 id="keyboard-heading">A. Keyboard Navigation</h2>
+            
+            <p>
+                Keyboard navigation is essential for users who cannot use a mouse due to motor disabilities, 
+                visual impairments (using screen readers), or personal preference. Keyboard users navigate 
+                websites using specific keys:
+            </p>
+            
+            <dl>
+                <dt><kbd>Tab</kbd></dt>
+                <dd>Moves forward through interactive elements (links, buttons, form fields)</dd>
+                
+                <dt><kbd>Shift + Tab</kbd></dt>
+                <dd>Moves backward through interactive elements</dd>
+                
+                <dt><kbd>Enter</kbd></dt>
+                <dd>Activates links and buttons</dd>
+                
+                <dt><kbd>Space</kbd></dt>
+                <dd>Activates buttons and checkboxes</dd>
+                
+                <dt>Arrow Keys</dt>
+                <dd>Navigate within components like radio buttons and dropdown menus</dd>
+            </dl>
+
+            <p><strong>Try it yourself:</strong> Use the Tab key to navigate through these focusable elements:</p>
+            
+            <p>
+                <a href="#keyboard-heading">Link to this section</a>
+            </p>
+            
+            <p>
+                <button type="button">Sample Button</button>
+            </p>
+            
+            <p>
+                <label for="test-input">Test Input:</label>
+                <input type="text" id="test-input" placeholder="Press Tab to focus here">
+            </p>
+
+            <p>
+                <em>Notice how each element gets a visible focus indicator (usually an outline) 
+                when you Tab to it. This helps keyboard users know where they are on the page.</em>
+            </p>
+        </section>
+
+        <!-- Section B: Forms & Labels -->
+        <section aria-labelledby="forms-heading">
+            <h2 id="forms-heading">B. Forms & Labels</h2>
+            
+            <p>
+                Every form input must have an associated label. Labels help screen reader users 
+                understand what information to enter, and clicking a label focuses its input 
+                (improving usability for motor-impaired users).
+            </p>
+
+            <form method="post" action="#">
+                <fieldset>
+                    <legend>Student Contact Information</legend>
+                    
+                    <p>
+                        <label for="student-name">Full Name:</label>
+                        <input type="text" id="student-name" name="student-name" required>
+                    </p>
+                    
+                    <p>
+                        <label for="student-email">University Email:</label>
+                        <input type="email" id="student-email" name="student-email" required 
+                               aria-describedby="email-help">
+                        <small id="email-help">Must be a valid @vit.edu email address</small>
+                    </p>
+                    
+                    <p>
+                        <label for="student-id">Student ID:</label>
+                        <input type="text" id="student-id" name="student-id" required 
+                               aria-describedby="id-help" placeholder="1st17cs006">
+                        <small id="id-help">Format: YearDepartmentRollNumber (e.g., 1st17cs006)</small>
+                    </p>
+                    
+                    <p>
+                        <label for="enrollment-year">Enrollment Year:</label>
+                        <input type="number" id="enrollment-year" name="enrollment-year" 
+                               min="2020" max="2026" required>
+                    </p>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Program Selection</legend>
+                    
+                    <p>
+                        <input type="radio" id="undergrad" name="program" value="undergraduate" required>
+                        <label for="undergrad">Undergraduate</label>
+                    </p>
+                    
+                    <p>
+                        <input type="radio" id="grad" name="program" value="graduate" required>
+                        <label for="grad">Graduate</label>
+                    </p>
+                    
+                    <p>
+                        <input type="checkbox" id="newsletter" name="newsletter" value="yes">
+                        <label for="newsletter">Subscribe to department newsletter</label>
+                    </p>
+                </fieldset>
+                
+                <p>
+                    <button type="submit">Submit Information</button>
+                </p>
+            </form>
+
+            <p>
+                <strong>Key accessibility features in this form:</strong>
+            </p>
+            <ul>
+                <li>Every input has a <code>&lt;label for=""&gt;</code> properly connected</li>
+                <li>Help text uses <code>aria-describedby</code> to link explanations to inputs</li>
+                <li>Related inputs are grouped in <code>&lt;fieldset&gt;</code> with <code>&lt;legend&gt;</code></li>
+                <li>Required fields are marked with the <code>required</code> attribute</li>
+            </ul>
+        </section>
+
+        <!-- Section C: Images & Alt Text -->
+        <section aria-labelledby="images-heading">
+            <h2 id="images-heading">C. Images & Alt Text</h2>
+            
+            <p>
+                Alternative text (alt text) describes images for users who cannot see them. 
+                Screen readers announce the alt text, and it appears if the image fails to load. 
+                Good alt text is concise, descriptive, and conveys the same information as the image.
+            </p>
+
+            <h3>Example 1: Informative Image (needs descriptive alt text)</h3>
+            <figure>
+                <img src="https://picsum.photos/600/400?random=10" 
+                     alt="Students collaborating around a table in VIT computer science lab with laptops and monitors displaying code" 
+                     width="600" 
+                     height="400">
+                <figcaption>
+                    Computer Science students working on their capstone project in the Innovation Lab
+                </figcaption>
+            </figure>
+            <p>
+                <strong>Alt text explanation:</strong> This image conveys important information about 
+                student collaboration and facilities, so it needs descriptive alt text that tells screen 
+                reader users what's happening in the image.
+            </p>
+
+            <h3>Example 2: Decorative Image (uses empty alt text)</h3>
+            <img src="https://picsum.photos/200/200?random=11" 
+                 alt="" 
+                 role="presentation" 
+                 width="200" 
+                 height="200">
+            <p>
+                <strong>Alt text explanation:</strong> This image is purely decorative (adds no 
+                meaningful information), so it uses <code>alt=""</code> (empty alt attribute). 
+                This tells screen readers to skip the image entirely, avoiding unnecessary clutter 
+                for blind users.
+            </p>
+
+            <h3>Alt Text Best Practices</h3>
+            <ul>
+                <li><strong>Do</strong> describe the content and function of the image</li>
+                <li><strong>Do</strong> be concise (usually under 150 characters)</li>
+                <li><strong>Do</strong> use <code>alt=""</code> for purely decorative images</li>
+                <li><strong>Don't</strong> start with "image of" or "picture of" (screen readers announce it's an image)</li>
+                <li><strong>Don't</strong> include file names or redundant information</li>
+            </ul>
+        </section>
+
+        <!-- Section D: ARIA Usage -->
+        <section aria-labelledby="aria-heading">
+            <h2 id="aria-heading">D. ARIA (Accessible Rich Internet Applications)</h2>
+            
+            <p>
+                ARIA attributes provide additional semantic information to assistive technologies 
+                when native HTML elements are insufficient. However, the first rule of ARIA is: 
+                <strong>Don't use ARIA if native HTML can do the job.</strong>
+            </p>
+
+            <h3>When ARIA is Needed: Custom Dialog</h3>
+            <div role="dialog" aria-labelledby="dialog-title" aria-describedby="dialog-description">
+                <h3 id="dialog-title">Course Registration Confirmation</h3>
+                <p id="dialog-description">
+                    You are about to register for Artificial Intelligence (CS1239). 
+                    This course requires 6 credit hours and has prerequisites: Data Structures 
+                    and Algorithms.
+                </p>
+                <p>
+                    <button type="button">Confirm Registration</button>
+                    <button type="button">Cancel</button>
+                </p>
+            </div>
+
+            <p>
+                <strong>Why ARIA is needed here:</strong> We're using a <code>&lt;div&gt;</code> 
+                to create a dialog because HTML doesn't have a native dialog element that works 
+                well across all browsers. The ARIA attributes tell screen readers:
+            </p>
+            <ul>
+                <li><code>role="dialog"</code> - This is a dialog box</li>
+                <li><code>aria-labelledby="dialog-title"</code> - The dialog's title is the element with id="dialog-title"</li>
+                <li><code>aria-describedby="dialog-description"</code> - Additional description comes from id="dialog-description"</li>
+            </ul>
+
+            <h3>ARIA Usage: Navigation Landmark</h3>
+            <nav aria-label="Course categories">
+                <ul>
+                    <li><a href="#cs">Computer Science</a></li>
+                    <li><a href="#math">Mathematics</a></li>
+                    <li><a href="#physics">Physics</a></li>
+                </ul>
+            </nav>
+            <p>
+                <strong>Why ARIA is helpful here:</strong> When a page has multiple navigation 
+                regions, <code>aria-label</code> helps screen reader users distinguish between 
+                them (e.g., "Main navigation" vs "Course categories navigation").
+            </p>
+
+            <h3>ARIA Golden Rules</h3>
+            <ol>
+                <li>Use native HTML elements whenever possible</li>
+                <li>Don't change native semantics (e.g., don't add <code>role="button"</code> to a <code>&lt;button&gt;</code>)</li>
+                <li>All interactive ARIA controls must be keyboard accessible</li>
+                <li>Don't use <code>role="presentation"</code> or <code>aria-hidden="true"</code> on focusable elements</li>
+                <li>All interactive elements must have an accessible name</li>
+            </ol>
+        </section>
+
+        <!-- Section: Semantic vs Non-Semantic HTML -->
+        <section aria-labelledby="semantic-heading">
+            <h2 id="semantic-heading">Semantic vs Non-Semantic HTML</h2>
+            
+            <h3>❌ Bad Example: Non-Semantic "Div Soup"</h3>
+            <pre><code>&lt;div class="header"&gt;
+    &lt;div class="title"&gt;Campus News&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="content"&gt;
+    &lt;div class="post"&gt;
+        &lt;div class="post-title"&gt;New Library Opens&lt;/div&gt;
+        &lt;div class="post-text"&gt;The new library opened today...&lt;/div&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="footer"&gt;
+    &lt;div&gt;Copyright 2026&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+
+            <h3>✅ Good Example: Semantic HTML</h3>
+            <pre><code>&lt;header&gt;
+    &lt;h1&gt;Campus News&lt;/h1&gt;
+&lt;/header&gt;
+&lt;main&gt;
+    &lt;article&gt;
+        &lt;h2&gt;New Library Opens&lt;/h2&gt;
+        &lt;p&gt;The new library opened today...&lt;/p&gt;
+    &lt;/article&gt;
+&lt;/main&gt;
+&lt;footer&gt;
+    &lt;p&gt;Copyright 2026&lt;/p&gt;
+&lt;/footer&gt;</code></pre>
+
+            <h3>Why Semantic HTML Matters</h3>
+            <p>
+                Semantic HTML uses elements that describe their meaning and purpose 
+                (<code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;article&gt;</code>) 
+                instead of generic containers (<code>&lt;div&gt;</code>). This helps screen readers 
+                understand page structure, allows keyboard users to navigate by landmarks, improves 
+                SEO, and makes code more maintainable for developers.
+            </p>
+
+            <h3>Common Semantic Elements</h3>
+            <dl>
+                <dt><code>&lt;header&gt;</code></dt>
+                <dd>Introductory content, typically contains headings and navigation</dd>
+                
+                <dt><code>&lt;nav&gt;</code></dt>
+                <dd>Major navigation links</dd>
+                
+                <dt><code>&lt;main&gt;</code></dt>
+                <dd>The main content of the page (only one per page)</dd>
+                
+                <dt><code>&lt;article&gt;</code></dt>
+                <dd>Self-contained content that could be distributed independently</dd>
+                
+                <dt><code>&lt;section&gt;</code></dt>
+                <dd>Thematic grouping of content, typically with a heading</dd>
+                
+                <dt><code>&lt;aside&gt;</code></dt>
+                <dd>Tangentially related content (sidebars, pull quotes)</dd>
+                
+                <dt><code>&lt;footer&gt;</code></dt>
+                <dd>Footer information for its nearest sectioning content or body</dd>
+            </dl>
+        </section>
+
+        <!-- Final Section: Accessibility Checklist -->
+        <section aria-labelledby="checklist-heading">
+            <h2 id="checklist-heading">Web Accessibility Checklist</h2>
+            
+            <p>Use this checklist when building web pages to ensure accessibility:</p>
+
+            <h3>Content & Structure</h3>
+            <ul>
+                <li>✅ Page has a meaningful, descriptive <code>&lt;title&gt;</code></li>
+                <li>✅ Page language is set with <code>&lt;html lang="en"&gt;</code></li>
+                <li>✅ Proper heading hierarchy (h1, h2, h3 - no skipping levels)</li>
+                <li>✅ Semantic HTML elements used (<code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, etc.)</li>
+                <li>✅ Skip to main content link provided for keyboard users</li>
+            </ul>
+
+            <h3>Keyboard Navigation</h3>
+            <ul>
+                <li>✅ All interactive elements are keyboard accessible (Tab, Enter, Space)</li>
+                <li>✅ Focus indicators are visible on all focusable elements</li>
+                <li>✅ Focus order follows a logical sequence</li>
+                <li>✅ No keyboard traps (users can Tab out of all components)</li>
+            </ul>
+
+            <h3>Forms</h3>
+            <ul>
+                <li>✅ Every input has an associated <code>&lt;label&gt;</code></li>
+                <li>✅ Labels are properly connected using <code>for</code> and <code>id</code></li>
+                <li>✅ Required fields are marked with <code>required</code> attribute</li>
+                <li>✅ Error messages are clear and associated with their inputs</li>
+                <li>✅ Help text uses <code>aria-describedby</code> where needed</li>
+                <li>✅ Related inputs are grouped in <code>&lt;fieldset&gt;</code> with <code>&lt;legend&gt;</code></li>
+            </ul>
+
+            <h3>Images & Media</h3>
+            <ul>
+                <li>✅ All informative images have descriptive alt text</li>
+                <li>✅ Decorative images use <code>alt=""</code></li>
+                <li>✅ Complex images have extended descriptions</li>
+                <li>✅ Videos have captions using <code>&lt;track&gt;</code></li>
+                <li>✅ Audio content has transcripts available</li>
+            </ul>
+
+            <h3>Color & Contrast</h3>
+            <ul>
+                <li>✅ Text has sufficient contrast ratio (4.5:1 for normal text, 3:1 for large text)</li>
+                <li>✅ Information is not conveyed by color alone</li>
+                <li>✅ Focus indicators have sufficient contrast</li>
+            </ul>
+
+            <h3>Links & Buttons</h3>
+            <ul>
+                <li>✅ Link text is descriptive (avoid "click here")</li>
+                <li>✅ Links that open new windows/tabs are indicated</li>
+                <li>✅ Buttons use <code>&lt;button&gt;</code> element, not <code>&lt;div&gt;</code></li>
+                <li>✅ Current page is indicated in navigation with <code>aria-current="page"</code></li>
+            </ul>
+
+            <h3>ARIA</h3>
+            <ul>
+                <li>✅ ARIA is used only when necessary (native HTML preferred)</li>
+                <li>✅ <code>role</code>, <code>aria-*</code> attributes are used correctly</li>
+                <li>✅ Multiple navigation regions are labeled with <code>aria-label</code></li>
+                <li>✅ Dynamic content changes are announced to screen readers</li>
+            </ul>
+
+            <h3>Screen Reader Friendly</h3>
+            <ul>
+                <li>✅ Content makes sense when read linearly</li>
+                <li>✅ Tables use proper <code>&lt;th&gt;</code> headers</li>
+                <li>✅ Lists use proper <code>&lt;ul&gt;</code>, <code>&lt;ol&gt;</code>, <code>&lt;dl&gt;</code> elements</li>
+                <li>✅ Abbreviations are expanded with <code>&lt;abbr title=""&gt;</code></li>
+            </ul>
+
+            <h3>Testing</h3>
+            <ul>
+                <li>✅ Test with keyboard only (unplug your mouse!)</li>
+                <li>✅ Test with a screen reader (NVDA, JAWS, VoiceOver)</li>
+                <li>✅ Validate HTML markup</li>
+                <li>✅ Run automated accessibility checkers (axe, WAVE)</li>
+                <li>✅ Test with users who have disabilities</li>
+            </ul>
+        </section>
+
+    </main>
+
+    <footer>
+        <address>
+            <p>VIT University - Web Accessibility Office</p>
+            <p>Email: <a href="mailto:accessibility@vit.edu">accessibility@vit.edu</a></p>
+            <p>Phone: <a href="tel:+911234567890">+91 123-456-7890</a></p>
+        </address>
+        <p><small>&copy; 2026 VIT University. All rights reserved.</small></p>
+    </footer>
+
+</body>
+</html>

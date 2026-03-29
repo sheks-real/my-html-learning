@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Contact Abhishek Kumar using an accessible and keyboard-friendly form.">
+    <title>Contact | Abhishek Kumar</title>
+</head>
+<body>
+    
+    <a href="#main-content">Skip to main content</a>
+
+    <header>
+        <h1>Contact</h1>
+
+        <nav aria-label="primary-navigation">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="project.html">Projects</a></li>
+                <li><a href="contact.html" aria-current="page">Contact</a></li>
+                <li><a href="accessibility.html">Accessibility Statement</a></li>
+              </ul>
+        </nav>
+    </header>
+
+    <main id="main-content">
+        
+        <section aria-labelledby="contact-intro-title">
+            <h2 id="contact-intro-title">Get in Touch</h2>
+
+            <p>
+                Use the form below to contact me.
+                All fields are accessible and keyboard friendly.
+            </p>
+        </section>
+
+        <!--contact form-->
+        <section aria-labelledby="form-title">
+            <h2 id="form-title">Contact Form</h2>
+
+            <form method="post" action="#">
+
+                <!-- Grouping related fields improves comprehension -->
+                 <fieldset>
+                    <legend>Your Information</legend>
+
+                    <p>
+                        <label for="name">Name:</label><br>
+                        <input type="text" id="name" name="name" required aria-required="true">
+                    </p>
+
+                    <p>
+                        <label for="email">Email:</label><br>
+                        <input type="email" id="email" name="email" required aria-required="true"
+                        aria-describedby="email-help">
+                    </p>
+                    <!-- Help text must come AFTER input -->
+                     <p id="email-help">I will only use your email to reply to your message.</p>
+                 </fieldset>
+
+                 <fieldset>
+                    <legend>Your Message</legend>
+
+                    <p>
+                        <label for="subject">Subject</label><br>
+                        <input type="text" id="subject" name="subject">
+                    </p>
+
+                    <p>
+                        <label for="message">Message</label><br>
+                        <textarea
+                        id="message"
+                        name="message"
+                        rows="5"
+                        required
+                        aria-required="true"
+                        ></textarea>
+                    </p>
+                 </fieldset>
+
+                  <!-- Submit -->
+                   <button type="submit">Send Message</button>
+            </form>
+
+            <!-- Error message example (would be toggled via JS later)
+             id="form-error" is for JavaScript to target and for ARIA to reference -->
+             <p
+             role="alert"
+             tabindex="-1"
+             hidden
+             id="form-error"
+             >Please fill in all required fields.</p>
+
+             <figure>
+                <img
+                src="images/tabindex-1.jpg"
+                alt="Side-by-side comparison showing two web forms with error messages. Left form without tabindex has blue focus ring on submit button and confused user. Right form with tabindex has yellow focus ring on error message and happy user."
+                width="500">
+                <figcaption>
+                    Visual comparison demonstrating how <code>tabindex="-1"</code> enables 
+                    JavaScript's <code>.focus()</code> method to move keyboard focus from 
+                    the submit button to the error message, improving accessibility for 
+                    keyboard and screen reader users.
+                </figcaption>
+             </figure>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Abhishek Kumar</p>
+      </footer>
+</body>
+</html>

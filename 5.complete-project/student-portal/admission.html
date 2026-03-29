@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admission - VIT Student Portal</title>
+</head>
+<body>
+    <header>
+        <h1>Admission Form for next Course Enrollment</h1>
+        <nav aria-label="Main navigation">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="courses.html">Courses</a></li>
+                <li><a href="admission.html">Admission</a></li>
+                <li><a href="accessibility.html">Accessibility</a></li>
+                <li><a href="media.html">Media</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section>
+            <h2>Artificial Intelligence</h2>
+            <h3>course Id: cs1239AzAI</h3>
+            <h4>credit point: <code>06</code></h4>
+            
+            <form method="post" action="#">
+                <fieldset>
+                    <legend>CourseId</legend>
+                    <label for="course-id">Course ID:</label>
+                    <input type="text" id="course-id" name="courseID" value="cs1239AzAI" readonly>
+                </fieldset>
+
+                <fieldset>
+                    <legend>basic details</legend>
+                    
+                    <p>
+                        <label for="student-id">Student ID:</label>
+                        <input type="text" id="student-id" name="studentId" value="1st17cs006" disabled>
+                    </p>
+
+                    <p>
+                        <label for="user-name">Name:</label>
+                        <input type="text" id="user-name" name="user-name" required>
+                    </p>
+                    
+                    <p>
+                        <label for="user-mail">Email:</label>
+                        <input type="email" id="user-mail" name="user-mail" required aria-describedby="help-mail">
+                        <small id="help-mail">enter your valid university email!</small>
+                    </p>
+                    
+                    <p>
+                        <label for="pswd">Password:</label>
+                        <input type="password" id="pswd" name="pswd" required aria-describedby="help-pswd" placeholder="1st17Cs006$%">
+                        <small id="help-pswd">enter a min 8 length char with one special and one capital letter</small>
+                    </p>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Course details and extra info</legend>
+                    
+                    <p>
+                        <label for="course-duration">Enter in how many months you would like to finish this course:</label>
+                        <input type="number" id="course-duration" min="1" max="8" name="course-duration" required aria-describedby="help-c">
+                        <small id="help-c">min is 1 month and max is 8 months, the track will be customized by your choice</small>
+                    </p>
+                    
+                    <!-- Gender fieldset -->
+                    <fieldset>
+                        <legend>Gender</legend>
+                        <p>
+                            <input type="radio" id="male" name="gender" value="male" required>
+                            <label for="male">Male</label>
+                        </p>
+                        <p>
+                            <input type="radio" id="female" name="gender" value="female" required>
+                            <label for="female">Female</label>
+                        </p>
+                    </fieldset>
+                    
+                    <!-- Teacher fieldset -->
+                    <fieldset>
+                        <legend>choose your teacher</legend>
+                        <p>
+                            <input type="checkbox" id="t1" name="teacher" value="tom">
+                            <label for="t1">Tom</label>
+                        </p>
+                        <p>
+                            <input type="checkbox" id="t2" name="teacher" value="jerry">
+                            <label for="t2">Jerry</label>
+                        </p>
+                    </fieldset>
+                    <p>
+                        <label for="dob">Date of Birth:</label>
+                        <input type="date" id="dob" name="dob" required>
+                    </p>
+                </fieldset>
+                
+                <p>
+                    <button type="reset">reset</button>
+                    <button type="submit">Submit Enrollment</button>
+                    <button type="button">Draft</button>
+                </p>
+            </form>
+        </section>
+    </main>
+</body>
+</html>

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description" content="student feedback from and result table website">
+        <title>Web School</title>
+    </head>
+    <body>
+
+        <header>
+            <h1>Student Course Portal</h1>
+            <p>Please submit your feedback and view academic results below.</p>
+          </header>
+
+        <!--Student feedback form-->
+    <main>
+        
+        <section>
+            <h2>Course Feedback Form</h2>
+
+        <form method="post" action="https://abhishek-kumar.free.beeceptor.com">
+            
+            
+            <fieldset>
+                <legend>Basic Information</legend>
+                
+                <label for="stud-name">Enter your Name </label>
+                <input type="text" id="stud-name" name="name" required >
+
+                <label for="stud-mail">Enter your Email </label>
+                <input type="email" id="stud-mail" name="mail" required>
+
+                <label for="stud-id">Enter your ID</label>
+                <input type="text" id="stud-id" name="Id" required>
+
+                <label for="stud-age">Enter your Age</label>
+                <input type="number" id="stud-age" name="age" required>
+                <p>Gender:</p>
+                <label for="male">Male</label>
+                <input type="radio" id="male" name="gender" value="Male" required>
+
+                <label for="female">Female</label>
+                <input type="radio" id="female" name="gender" value="Female">
+            </fieldset>    
+                <br>
+                <br>
+                
+                <fieldset>
+                    <legend>Course-Coordinator Information</legend>
+
+                    <label for="name">Instructor: </label>
+                    <input type="text" id="name" name="Instructor-Name" value="Ramaphosa johnson" readonly>
+
+                    <label>Assess</label>
+                    <input type="text" id="feedback" name="feedback" value="The Instructor will assess" disabled>
+
+                </fieldset>
+                <br>
+                <br>
+
+                <fieldset>
+                    <legend>Select Your Courses</legend>
+
+                    <label for="html">Html</label>
+                    <input type="checkbox" id="html" name="course" value="html" checked>
+
+                    <label for="css">Css</label>
+                    <input type="checkbox" id="css" name="course" value="css" checked>
+
+                    <label for="js">JavaScript</label>
+                    <input type="checkbox" id="js" name="course" value="js">
+
+                    <label for="py">Python</label>
+                    <input type="checkbox" id="py" name="course" value="py">
+
+                    <label for="node-js">Node JS</label>
+                    <input type="checkbox" id="node-js" name="course" value="node-js">
+
+                </fieldset>
+                <br>
+                <br>
+
+                <fieldset>
+                    <legend>Select Teaching style</legend>
+
+                    <label for="stud-choice">select which style you like</label>
+                    <select id="stud-choice" name="teaching-style">
+                        <option value="online" selected>Online</option>
+                        <option value="offline">offline</option>
+                        <option value="hybrid">hybrid</option>
+                        <option value="nature">nature</option>
+                    </select>
+
+                </fieldset>
+                <br>
+                <br>
+                <fieldset>
+                    <legend>Suggestions</legend>
+                    
+                    <label for="suggestions">write your suggestions here: </label> 
+                    <textarea id="suggestions" cols="200" rows="3" minlength="8" maxlength="100" name="suggestions"></textarea>
+
+                </fieldset>
+                <!--button element to submit the form-->
+                <br>
+                <button type="submit">Submit</button >
+            
+        </form>
+        </section>
+        <hr>
+        <!--===========================================table====================-->
+        <section>
+            <h2>feedback anaylsis table</h2>
+
+            <table border="1" cellpadding="10" cellspacing="0">
+                <caption>Student Feedback Data Anaylsis</caption>
+                <thead>
+                    <tr>
+                        <th>Teaching style</th>
+                        <th>Courses</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td rowspan="3">online</td>
+                        <td>html</td>
+                        
+                    </tr>
+                    <tr>
+                        <td>css</td>
+                    </tr>
+                    <tr>
+                        <td>JavaScript</td>
+                    </tr>
+                    <tr>
+                        <td rowspan="2">offline</td>
+                        <td>html</td>
+                    </tr>
+                    <tr>
+                        <td>css</td>
+                    </tr>
+                    <tr>
+                        <td rowspan="5">hybrid</td>
+                        <td>html</td>
+                    </tr>
+                    <tr>
+                        <td>css</td>
+                    </tr>
+                    <tr>
+                        <td>JavaScript</td>
+                    </tr>
+                    <tr>
+                        <td>Python</td>
+                    </tr>
+                    <tr>
+                        <td>Node JS</td>
+                    </tr>
+                    <tr>
+                        <td>nature</td>
+                        <td>-</td>
+                    </tr>
+                
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td colspan="2">On average the people 
+                            highest responded is to hybrid ; 
+                            sad nobody choose nature🌳🌲🌴🥲🥹</td>
+                    </tr>
+                </tfoot>
+            </table>
+        </section>
+    </main>
+    <footer>
+        <p>© 2026 web-school Portal | Internal office Use Only</p>
+    </footer>
+    </body>
+</html>

@@ -1,0 +1,192 @@
+<!-- 
+  <!DOCTYPE html> 
+  Declares the document type and HTML version.
+  This tells the browser to use standards-compliant rendering (HTML5).
+  Without this, browsers may switch to "quirks mode" and break layouts/accessibility.
+-->
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <!-- 
+    <meta charset="UTF-8">
+    Defines character encoding.
+    UTF-8 supports all modern characters and symbols.
+    Prevents text corruption and accessibility issues.
+  -->   
+        <meta charset="utf=8">
+        <!-- 
+    Viewport meta tag:
+    Makes the layout responsive on mobile devices.
+    Required for accessibility on small screens and zooming.
+  -->
+        <meta name="viewport" content="width=device-width">
+        <!-- 
+    Meta description:
+    Used by search engines and assistive tech previews.
+    Helps users understand page purpose before opening it.
+  -->
+        <meta name="description" content="this is second example of web accessibily ">
+        <title>Second example of web -acessibility</title>
+    </head>
+    <body>
+         <!-- 
+    <header> landmark
+    Represents introductory content.
+    Screen readers can jump directly to it.
+  -->
+        <header>
+            <h1>Accessible Learning Portal</h1>
+             <!-- 
+      <nav> landmark
+      Represents primary navigation.
+      aria-label is used when there is more than one nav on a page
+      or when context needs to be explicit for screen readers.
+    -->
+            <nav aria-label="Main navigation">
+                <a href="#courses">Courses</a>
+                <a href="#media">Media</a>
+                <a href="#signup">Sign Up</a>
+            </nav>
+
+        </header>
+         <!-- 
+    <main> landmark
+    Represents the dominant content of the page.
+    IMPORTANT RULE: There must be only ONE <main> per page.
+    Screen readers allow users to skip directly here.
+  -->
+        <main>
+            <!-- 
+      <section>
+      Used to group related content.
+      Must have a heading (h2, h3, etc.) for accessibility.
+    -->
+            <section id="courses">
+                <h2>Available Courses</h2>
+                <!-- 
+        <article>
+        Represents standalone, reusable content.
+        Good for blog posts, cards, or course listings.
+      -->
+            <article>
+                <h3>Web Accessibility Fundamentals</h3>
+                <!-- 
+          <img> with alt attribute
+          alt text is REQUIRED for accessibility.
+          It describes the image for screen readers.
+          If image is decorative, alt="" should be empty.
+        --> 
+                    <img
+                    src="course-image.jpg"
+                    alt="Illustration of a laptop showing accessibility 
+                    symbols like keyboard navigation and captions"
+                >
+
+                <p>
+                    Learn how to build inclusive and accessible websites using HTML best practices.
+                  </p>
+
+                  <!-- 
+          Accessible link text:
+          The link text alone explains its destination.
+          Screen reader users often navigate by links only.
+        -->
+        <a href="/courses/accessibility-fundamentals">
+            View details for Web Accessibility Fundamentals course
+          </a>
+            </article>
+            </section>
+
+            <section id="media">
+                <h2>Learning Media</h2>
+                <!-- 
+        <figure>
+        Used to group media with a caption.
+      -->
+                <figure>
+                    <!-- 
+                    <figcaption>
+                    Provides a title/description for the media.
+                    Linked to the video using aria-labelledby.
+                    -->
+                    <figcaption id="video-title">
+                        Introduction to Web Accessibility
+                    </figcaption>
+                    <!-- 
+          <video controls>
+          controls attribute ensures keyboard accessibility.
+          aria-labelledby connects the video to its title.
+        -->         <video controls aria-labelledby="video-title">
+                    <source src="intro.mp4" type="video/mp4">
+                    <!-- 
+                            <track> for captions
+                            kind="captions" is required for accessibility.
+                            srclang defines language.
+                            default makes captions ON by default.
+                        -->
+                        <track
+                        src="captions-en.vtt"
+                        kind="captions"
+                        srclang="en"
+                        label="English captions"
+                        default
+                        >
+                        </video>
+                </figure>
+
+                <!-- 
+        Transcript:
+        Critical for deaf users and screen reader users.
+        Also improves SEO and comprehension.
+      -->
+      <h3>Transcript</h3>
+      <p>[Instructor]: Welcome to this introduction to web accessibility.</p>
+      <p>[Instructor]: We will learn about semantic HTML and ARIA.</p>
+    
+            </section>
+            
+            <section id="signup">
+                <form>
+                    <label for="email">Email address</label>
+                    <!--aria-describedby links extra help text.-->
+                    <input
+          type="email"
+          id="email"
+          aria-describedby="email-help"
+          required
+        >
+                    <!-- 
+          Helper text referenced by aria-describedby.
+          Screen readers will read this automatically.
+        -->
+        <p id="email-help">
+            We will only send important updates about this course.
+          </p>
+            <!-- 
+          <button>
+          type="submit" explicitly defines action.
+          Icons should be hidden  from screen reader if decorative.
+        -->
+                <button type="submit">
+                    <!-- 
+            aria-hidden="true"
+            Hides decorative icon from screen readers.
+          -->
+                    <span aria-hidden="true">💌</span>
+                    <span>Subscribe to updates</span>
+                </button>
+                </form>
+            </section>
+        </main>
+        <!-- 
+    <footer> landmark
+    Contains secondary information.
+    Screen readers can jump here easily.
+  -->
+    <footer>
+        <a href="/accessibility-policy">
+            Read our accessibility policy
+          </a>
+    </footer>
+    </body>
+</html>

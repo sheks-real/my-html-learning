@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Accessible University Portal - WCAG Compliant</title>
+    </head>
+    <body>
+        <a href="#main-content" accesskey="m">Skip to main content</a>
+
+        <!--role="banner" tells screen readers this is the site header-->
+        <header role="banner">
+            <h1>University Portal</h1>
+            <p>Accessible education for everyone</p>
+        </header>
+
+        <!--aria-label gives it a name for screen readers-->
+        <nav role="navigation" aria-label="Main Navigation">
+            <ul>
+                <li><a href="#home" accesskey="h">Home</a></li>
+                <li><a href="#course" accesskey="c">Course</a></li>
+                <li><a href="#schedule" accesskey="s">My class Schedule</a></li>
+                <li><a href="#help" accesskey="l">Help and Support</a></li>
+            </ul>
+        </nav>
+
+        <main id="main-content" role="main">
+            <!-- form with ALL the label and ARIA techniques.-->
+
+            <section>
+                <h2>Student Registration Form</h2>
+                <form action="#" method="POST">
+                     <!-- 1. Basic input with associated label (explicit) -->
+                      <label for="student-name">Full Name:</label>
+                      <input type="text" id="student-name" name="student-name" required aria-required="true">  
+                    <br><br>
+                     <!-- 2. Input with aria-describedby for additional help -->
+                      <label for="email">Enter Email:</label>
+                      <input type="email" id="email" name="email" aria-describedby="email-p" required>
+                      <p id="email-p">Please use your university email address (.edu)</p>
+                      <br>
+                      <!-- 3. Password with aria-describedby for requirements -->
+                       <label for="pswd">Enter Password:</label>
+                       <input type="password" id="pswd" name="pswd" required aria-describedby="pswd-p">
+                       <p id="pswd-p">Your password must be at least 8 characters long.</p>
+                       <br>
+                      <!-- 4. Input with aria-labelledby (references existing text) -->
+                       <input type="text" aria-labelledby="search-btn" placeholder="search courses..">
+                       <button id="search-btn" type="button">Search Courses</button>
+                       <br><br>  
+                      <!-- 5. Submit button with aria-label (for icon buttons) -->
+                       <button type="submit" aria-label="Submit registration form">⚙️ Submit</button>   
+                      <!-- 6. Reset button with accesskey -->
+                       <button type="reset" accesskey="x">Reset Form</button>
+                    </form>
+
+                     <!-- 7. Error message with tabindex="-1" and role="alert" -->
+                      <p
+                      tabindex="-1"
+                      role="alert"
+                      id="error-msg"
+                      style="display: none;"
+                      >Sorry, there was an error with your submission.</p>
+            </section>
+
+            <hr>
+            <!--Proper heading hierarchy + Images with alt text-->
+
+            <section>
+                <h2>Available Courses</h2>
+                <!-- Article with document structure role -->
+                 <article role="article">
+                    <h3>Computer Science Courses</h3>
+                    <!-- Proper heading hierarchy: h1 → h2 → h3 → h4 -->
+                        <h4>CS101: Introduction to Programming</h4>
+                        <p>Learn the fundamentals of programming using Python.</p>
+                         <!-- Content image with DESCRIPTIVE alt text -->
+                        <img 
+                        src="programming-course.jpg" 
+                        alt="Students collaborating on a programming project using laptops in a modern classroom"
+                        width="400"
+                        />
+
+                        <!-- Decorative image HIDDEN from screen readers -->
+                         <img src="decorative-border.jpg"
+                         alt=""
+                         aria-hidden="true">
+
+                        <h4>CS201: Data Structures</h4>
+                        <p>Advanced course covering arrays, linked lists, trees, and graphs.</p>
+                        
+                        <!-- Good link text (descriptive, not "click here") -->
+                        <p>
+                        <a href="cs201-details.html">Read full course description for CS201</a>
+                        </p>
+                 </article>
+            </section>
+            <!--Accessible Table-->
+
+            <hr>
+            <section>
+                <h2>Your Class Schedule</h2>
+
+                <table border="1">
+                    <!-- Caption for table accessibility -->
+                    <caption>Spring 2026 Class Schedule for Student ID: 12345</caption>
+                    
+                    <thead>
+                      <tr>
+                        <!-- th with scope="col" for column headers -->
+                        <th scope="col">Day</th>
+                        <th scope="col">Time</th>
+                        <th scope="col">Course</th>
+                        <th scope="col">Room</th>
+                      </tr>
+                    </thead>
+                    
+                    <tbody>
+                      <tr>
+                        <td>Monday</td>
+                        <td>9:00 AM - 10:30 AM</td>
+                        <td>CS101: Intro to Programming</td>
+                        <td>Building A, Room 205</td>
+                      </tr>
+                      
+                      <tr>
+                        <td>Wednesday</td>
+                        <td>2:00 PM - 3:30 PM</td>
+                        <td>MATH202: Calculus II</td>
+                        <td>Building B, Room 101</td>
+                      </tr>
+                      
+                      <tr>
+                        <td>Friday</td>
+                        <td>11:00 AM - 12:30 PM</td>
+                        <td>ENG105: English Composition</td>
+                        <td>Building C, Room 310</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                  
+            </section>
+            <!--Tab Widget with ARIA Widget Roles-->
+            <hr>
+            <section>
+                <h2>Student Resources</h2>
+                <!-- Tab widget using ARIA widget roles -->
+                 <div role="tablist" aria-label="Student Resource Tabs">
+                    <button role="tab" aria-selected="true" aria-controls="library-panel"
+                    id="library-tab" tabindex="0">Library</button>
+
+                    <button role="tab" 
+                    aria-selected="false" 
+                    aria-controls="tutoring-panel"
+                    id="tutoring-tab"
+                    tabindex="-1">Tutoring</button>
+
+                    <button
+                    role="tab"
+                    aria-selected="false"
+                    aria-controls="career-panel"
+                    id="career-tab"
+                    tabindex="-1">Career Services</button>
+                 </div> 
+                 
+                 <!-- Tab panels -->
+
+                 <div 
+                    role="tabpanel" 
+                    id="library-panel"
+                    aria-labelledby="library-tab"
+                    >
+                    <h3>University Library</h3>
+                    <p>Access thousands of books, journals, and digital resources.</p>
+                    </div>
+
+                 <div
+                 role="tabpanel"
+                 id="tutoring-panel"
+                 aria-labelledby="tutoring-tab"
+                 hidden
+                 >
+                 <h3>Free Tutoring Services</h3>
+                 <p>Get help with any course from qualified peer tutors.</p>
+                </div>
+
+                <div 
+                    role="tabpanel" 
+                    id="career-panel"
+                    aria-labelledby="career-tab"
+                    hidden
+                    >
+                    <h3>Career Development</h3>
+                    <p>Resume reviews, interview prep, and job search assistance.</p>
+                    </div>
+                
+
+            </section>
+
+            <!--Live Regions (Dynamic Content)-->
+            <hr>
+            <section>
+                <h2>Notifications</h2>
+                <!-- Alert role (live region - highest priority) -->
+                 <div role="alert" style="color: red;">
+                    <strong>Alert:</strong> Registration deadline is tomorrow!
+                 </div>
+                <!-- Status role (live region - polite) -->
+                 <div role="status" style="color: green;" aria-live="polite">
+                    <p>Your profile has been updated successfully.</p>
+                 </div> 
+
+                 <!-- Log role (live region for activity feed) -->
+                    <div role="log" aria-live="polite" aria-atomic="false">
+                        <h3>Recent Activity</h3>
+                        <ul>
+                        <li>Course CS101 added to your schedule</li>
+                        <li>New message from Professor Smith</li>
+                        </ul>
+                    </div>
+            </section>
+            <!--Dialog/Modal + Icon Buttons-->
+            <hr>
+            <section>
+                <h2>Help and Support</h2>
+                <button accesskey="v">Open Help Dialog</button> 
+                <!-- Dialog with window role -->
+                 <div 
+                 role="dialog"
+                 aria-labelledby="dialog-title"
+                 aria-describedby="dialog-desc"
+                 aria-modal="true"
+                 hidden
+                 id="help-dialog"
+                 >
+                 <h3 id="dialog-title">Need Help?</h3>
+                 <p id="dialog-desc">Contact our support team for assistance.</p>
+                 <button>Close</button>
+                </div>
+            </section>
+
+            <hr>
+
+            <section>
+                <h2>Account Settings</h2>
+                
+                <!-- Button with icon and aria-hidden -->
+                <button>
+                  <span aria-hidden="true">⚙️</span>
+                  <span>Settings</span>
+                </button>
+                
+                <!-- Icon-only button with aria-label -->
+                <button aria-label="Delete account">
+                  <span aria-hidden="true">🗑️</span>
+                </button>
+                
+                <button aria-label="Edit profile">
+                  <span aria-hidden="true">✏️</span>
+                </button>
+                
+              </section>
+
+              <!-- Multimedia Accessibility-->
+              <hr>
+
+              <section>
+                <h2>Course Introduction Video</h2>
+                
+                <p>
+                  <strong>Accessibility Note:</strong> This video includes captions for 
+                  deaf and hard-of-hearing users, and audio descriptions for blind and 
+                  visually impaired users.
+                </p>
+                
+                <video controls width="600">
+                  <source src="intro-video.mp4" type="video/mp4">
+                  <track 
+                    kind="captions" 
+                    src="intro-captions.vtt" 
+                    srclang="en" 
+                    label="English Captions"
+                  >
+                  <track 
+                    kind="descriptions" 
+                    src="intro-descriptions.vtt" 
+                    srclang="en" 
+                    label="Audio Descriptions"
+                  >
+                  Your browser does not support the video element.
+                </video>
+                
+                <p>
+                  <a href="intro-transcript.txt">Download video transcript (TXT)</a>
+                </p>
+                
+              </section>
+        </main>
+        <!--step 8-->
+        <footer role="contentinfo">
+            <h2>Contact Information</h2>
+            <address>
+              <p><strong>University Portal Support</strong></p>
+              <p>Email: <a href="mailto:support@university.edu">support@university.edu</a></p>
+              <p>Phone: <a href="tel:+15551234567">+1 (555) 123-4567</a></p>
+            </address>
+            
+            <p>&copy; 2026 University Portal. Committed to accessibility for all students.</p>
+            
+            <!-- Note about WCAG compliance -->
+            <p>
+              <small>
+                This portal follows WCAG 2.1 Level AA guidelines to ensure accessibility 
+                for users with disabilities. 
+                <a href="accessibility-statement.html">Read our full accessibility statement</a>
+              </small>
+            </p>
+          </footer>
+    </body>
+</html>
